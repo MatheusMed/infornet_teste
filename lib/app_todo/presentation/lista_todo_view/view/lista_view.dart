@@ -16,6 +16,20 @@ class _ListaViewState extends State<ListaView> {
   final _controller = Get.find<ListaController>();
 
   @override
+  void initState() {
+    super.initState();
+    InternetConnectionService().listenInternetStatus().listen((
+      hasInternet,
+    ) async {
+      if (hasInternet) {
+        await _controller.getAllTodo();
+      } else {
+        await _controller.getAllTodoOffline();
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.blueGrey.shade800,

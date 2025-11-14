@@ -54,7 +54,6 @@ void main() {
   );
 
   test('Deve retornar Failure quando o HttpService lançar exceção', () async {
-    // ARRANGE
     when(
       () => mockHttp.get(url: any(named: 'url')),
     ).thenThrow(Exception("erro"));

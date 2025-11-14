@@ -1,5 +1,4 @@
 import 'package:get/state_manager.dart';
-import 'package:infornert_teste/app_todo/core/services/internet_verify/Internet_connection_service.dart';
 import 'package:infornert_teste/app_todo/core/services/storage_service/i_storage_service.dart';
 import 'package:infornert_teste/app_todo/core/utils/error/error_exception.dart';
 import 'package:infornert_teste/app_todo/core/utils/records_either.dart';
@@ -51,18 +50,19 @@ class ListaController extends GetxController {
     return todos;
   }
 
-  @override
-  void onInit() {
-    super.onInit();
-
-    InternetConnectionService().listenInternetStatus().listen((
-      hasInternet,
-    ) async {
-      if (hasInternet) {
-        await getAllTodo();
-      } else {
-        await getAllTodoOffline();
-      }
-    });
-  }
+  // Você também pode usar o lifecycle do GetX (onInit) para escutar
+  // automaticamente as mudanças de conexão.
+  //
+  // @override
+  // void onInit() {
+  //   super.onInit();
+  //
+  //   InternetConnectionService().listenInternetStatus().listen((hasInternet) async {
+  //     if (hasInternet) {
+  //       await getAllTodo();
+  //     } else {
+  //       await getAllTodoOffline();
+  //     }
+  //   });
+  // }
 }
