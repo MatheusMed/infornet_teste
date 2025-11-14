@@ -10,18 +10,27 @@ class StorageServiceSharedPrefs implements IStorageService {
 
     if (value is String) {
       await prefs.setString(key, value);
-    } else if (value is int) {
-      await prefs.setInt(key, value);
-    } else if (value is double) {
-      await prefs.setDouble(key, value);
-    } else if (value is bool) {
-      await prefs.setBool(key, value);
-    } else if (value is List<String>) {
-      await prefs.setStringList(key, value);
-    } else {
-      final jsonStr = jsonEncode(value);
-      await prefs.setString(key, jsonStr);
+      return;
     }
+    if (value is int) {
+      await prefs.setInt(key, value);
+      return;
+    }
+    if (value is double) {
+      await prefs.setDouble(key, value);
+      return;
+    }
+    if (value is bool) {
+      await prefs.setBool(key, value);
+      return;
+    }
+    if (value is List<String>) {
+      await prefs.setStringList(key, value);
+      return;
+    }
+
+    final jsonStr = jsonEncode(value);
+    await prefs.setString(key, jsonStr);
   }
 
   @override
@@ -30,7 +39,6 @@ class StorageServiceSharedPrefs implements IStorageService {
     T Function(Map<String, dynamic>)? fromMap,
   }) async {
     final prefs = await SharedPreferences.getInstance();
-
     final stored = prefs.get(key);
 
     if (stored == null) return null;
@@ -43,18 +51,44 @@ class StorageServiceSharedPrefs implements IStorageService {
           return fromMap(decoded);
         }
 
-        if (T == String) return stored as T;
+        return stored as T;
       } catch (_) {
         return stored as T;
       }
     }
 
-    if (stored is int && T == int) return stored as T;
-    if (stored is double && T == double) return stored as T;
-    if (stored is bool && T == bool) return stored as T;
-    if (stored is List<String> && T == List<String>) return stored as T;
+    return stored as T?;
+  }
 
-    return null;
+  @override
+  Future<void> writeList<T>(
+    String key,
+    List<T> list, {
+    required Map<String, dynamic> Function(T item) toMap,
+  }) async {
+    final prefs = await SharedPreferences.getInstance();
+
+    final jsonList = list.map((item) => toMap(item)).toList();
+
+    final jsonString = jsonEncode(jsonList);
+    await prefs.setString(key, jsonString);
+  }
+
+  @override
+  Future<List<T>> readList<T>(
+    String key, {
+    required T Function(Map<String, dynamic>) fromMap,
+  }) async {
+    final prefs = await SharedPreferences.getInstance();
+    final stored = prefs.getString(key);
+
+    if (stored == null) return [];
+
+    final decoded = jsonDecode(stored);
+
+    return (decoded as List)
+        .map((item) => fromMap(item as Map<String, dynamic>))
+        .toList();
   }
 
   @override

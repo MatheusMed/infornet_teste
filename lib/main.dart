@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
+import 'package:infornert_teste/app_todo/core/DI/injector_di.dart';
+import 'package:infornert_teste/app_todo/presentation/lista_todo_view/view/lista_view.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await InjectorDi.init();
   runApp(const MainApp());
 }
 
@@ -10,8 +14,6 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
-    );
+    return GetMaterialApp(home: Scaffold(body: ListaView()));
   }
 }

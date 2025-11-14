@@ -1,26 +1,59 @@
 import 'package:dio/dio.dart';
+import 'package:get/get.dart';
 import 'package:infornert_teste/app_todo/core/services/http_services/http_response_return.dart';
 import 'package:infornert_teste/app_todo/core/services/http_services/i_http_services.dart';
-import 'package:infornert_teste/app_todo/core/services/http_services/i_token_provider.dart';
+import 'package:infornert_teste/app_todo/core/services/storage_service/i_storage_service.dart';
+import 'package:infornert_teste/app_todo/core/utils/records_either.dart';
+import 'package:infornert_teste/app_todo/presentation/lista_todo_view/controllers/auth_controller.dart';
 
 class HttpServiceImp implements IHttpServices {
   final Dio _dio;
-  final ITokenProvider tokenProvider;
 
-  HttpServiceImp(this._dio, this.tokenProvider) {
+  final IStorageService _iStorageService;
+
+  HttpServiceImp(this._dio, this._iStorageService) {
     _dio.options.connectTimeout = const Duration(seconds: 10);
     _dio.options.receiveTimeout = const Duration(seconds: 15);
 
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {
-          final token = await tokenProvider.getToken();
+          final token = await _iStorageService.read<String>("token");
           if (token != null && token.isNotEmpty) {
             options.headers['Authorization'] = 'Bearer $token';
           }
           return handler.next(options);
         },
+
         onError: (error, handler) async {
+          final statusCode = error.response?.statusCode;
+          final retried = error.requestOptions.extra["retried"] == true;
+
+          if (statusCode == 401 && !retried) {
+            final auth = Get.find<AuthController>();
+            final result = await auth.loginAndRefresh();
+
+            if (result is Success) {
+              final newToken = result.data;
+
+              await _iStorageService.write<String>("token", newToken);
+
+              final req = error.requestOptions;
+              req.extra["retried"] = true;
+
+              req.headers["Authorization"] = "Bearer $newToken";
+
+              final newResponse = await _dio.request(
+                req.path,
+                data: req.data,
+                queryParameters: req.queryParameters,
+                options: Options(method: req.method, headers: req.headers),
+              );
+
+              return handler.resolve(newResponse);
+            }
+          }
+
           return handler.next(error);
         },
       ),
