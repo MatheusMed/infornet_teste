@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infornert_teste/app_todo/core/services/internet_verify/Internet_connection_service.dart';
 import 'package:infornert_teste/app_todo/presentation/lista_todo_view/controllers/lista_controller.dart';
-import 'package:infornert_teste/app_todo/presentation/lista_todo_view/view/widgets/todo_card.dart';
-import 'package:infornert_teste/app_todo/presentation/lista_todo_view/view/widgets/update_button.dart';
+import 'package:infornert_teste/app_todo/presentation/lista_todo_view/widgets/todo_card.dart';
+import 'package:infornert_teste/app_todo/presentation/lista_todo_view/widgets/update_button.dart';
 
 class ListaView extends StatefulWidget {
   const ListaView({super.key});
