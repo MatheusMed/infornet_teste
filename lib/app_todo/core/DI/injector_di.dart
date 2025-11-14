@@ -1,9 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:infornert_teste/app_todo/core/services/http_services/i_http_services.dart';
-import 'package:infornert_teste/app_todo/core/services/http_services/i_token_provider.dart';
 import 'package:infornert_teste/app_todo/core/services/http_services/imp/http_service_imp.dart';
-import 'package:infornert_teste/app_todo/core/services/http_services/imp/token_provider_imp.dart';
 import 'package:infornert_teste/app_todo/core/services/storage_service/i_storage_service.dart';
 import 'package:infornert_teste/app_todo/core/services/storage_service/imp/storage_service_imp.dart';
 import 'package:infornert_teste/app_todo/data/datasource/i_get_all_todo_datasource.dart';
@@ -26,7 +24,7 @@ class InjectorDi {
     // others
     Get.lazyPut<Dio>(() => Dio());
     Get.lazyPut<IStorageService>(() => StorageServiceSharedPrefs());
-    Get.lazyPut<ITokenProvider>(() => TokenProviderImp());
+
     Get.lazyPut<IHttpServices>(() => HttpServiceImp(Get.find(), Get.find()));
 
     //datasource

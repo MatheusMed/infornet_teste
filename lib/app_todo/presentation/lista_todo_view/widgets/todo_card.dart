@@ -35,11 +35,6 @@ class TodoCard extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  const SizedBox(height: 6),
-                  Text(
-                    "ID: ${todo.id} — User: ${todo.userId}",
-                    style: TextStyle(color: Colors.grey.shade600, fontSize: 14),
-                  ),
                 ],
               ),
             ),
