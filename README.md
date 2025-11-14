@@ -87,23 +87,3 @@ lib/
 └── main.dart
 ```
 
----
-
-## 📡 Verificação de Internet
-
-O projeto utiliza o singleton `InternetConnectionService`, responsável por verificar:
-
-- Conexão com rede (Wi-Fi / Dados)
-- Internet real (checagem por DNS)
-- Stream reativa para mudanças online/offline
-
-Exemplo de uso na `ListaView`:
-
-```dart
-if (hasInternet) {
-  await controller.getAllTodo();
-} else {
-  await controller.getAllTodoOffline();
-}
-```
-
