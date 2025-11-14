@@ -1,4 +1,4 @@
-import 'package:infornert_teste/app_todo/core/utils/error/error_exception.dart';
+import 'package:infornet_teste/app_todo/core/utils/error/error_exception.dart';
 
 sealed class Result<T> {}
 

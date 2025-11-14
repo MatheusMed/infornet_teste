@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
-import 'package:infornert_teste/app_todo/core/DI/injector_di.dart';
-import 'package:infornert_teste/app_todo/presentation/lista_todo_view/view/lista_view.dart';
+import 'package:infornet_teste/app_todo/core/DI/injector_di.dart';
+import 'package:infornet_teste/app_todo/presentation/lista_todo_view/view/lista_view.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

@@ -1,4 +1,4 @@
-import 'package:infornert_teste/app_todo/domain/entities/todo_entity.dart';
+import 'package:infornet_teste/app_todo/domain/entities/todo_entity.dart';
 
 extension TodoEntityDto on TodoEntity {
   static TodoEntity fromMap(Map json) {

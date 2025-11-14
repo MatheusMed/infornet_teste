@@ -1,4 +1,4 @@
-import 'package:infornert_teste/app_todo/core/services/http_services/http_response_return.dart';
+import 'package:infornet_teste/app_todo/core/services/http_services/http_response_return.dart';
 
 abstract interface class IHttpServices {
   Future<HttpResponseReturn<T>> get<T>({

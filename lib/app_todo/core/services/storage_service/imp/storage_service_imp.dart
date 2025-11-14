@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:infornert_teste/app_todo/core/services/storage_service/i_storage_service.dart';
+import 'package:infornet_teste/app_todo/core/services/storage_service/i_storage_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class StorageServiceSharedPrefs implements IStorageService {

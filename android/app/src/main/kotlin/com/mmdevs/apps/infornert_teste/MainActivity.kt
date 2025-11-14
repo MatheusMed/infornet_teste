@@ -1,4 +1,4 @@
-package com.mmdevs.apps.infornert_teste
+package com.mmdevs.apps.infornet_teste
 
 import io.flutter.embedding.android.FlutterActivity
 

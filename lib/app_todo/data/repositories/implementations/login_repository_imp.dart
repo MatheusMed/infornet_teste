@@ -1,6 +1,6 @@
-import 'package:infornert_teste/app_todo/core/utils/records_either.dart';
-import 'package:infornert_teste/app_todo/data/datasource/i_login_datasource.dart';
-import 'package:infornert_teste/app_todo/domain/repositories/i_login_repository.dart';
+import 'package:infornet_teste/app_todo/core/utils/records_either.dart';
+import 'package:infornet_teste/app_todo/data/datasource/i_login_datasource.dart';
+import 'package:infornet_teste/app_todo/domain/repositories/i_login_repository.dart';
 
 class LoginRepositoryImp implements ILoginRepository {
   final ILoginDatasource _iLoginDatasource;

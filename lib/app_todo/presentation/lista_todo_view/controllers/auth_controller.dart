@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:infornert_teste/app_todo/data/datasource/i_login_datasource.dart';
+import 'package:infornet_teste/app_todo/data/datasource/i_login_datasource.dart';
 
 class AuthController extends GetxController {
   final ILoginDatasource _iLoginDatasource;

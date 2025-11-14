@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:infornert_teste/app_todo/domain/entities/todo_entity.dart';
+import 'package:infornet_teste/app_todo/domain/entities/todo_entity.dart';
 
 class TodoCard extends StatelessWidget {
   final TodoEntity todo;
