@@ -1,4 +1,5 @@
 import 'package:get/state_manager.dart';
+import 'package:infornert_teste/app_todo/core/services/internet_verify/Internet_connection_service.dart';
 import 'package:infornert_teste/app_todo/core/services/storage_service/i_storage_service.dart';
 import 'package:infornert_teste/app_todo/core/utils/error/error_exception.dart';
 import 'package:infornert_teste/app_todo/core/utils/records_either.dart';
@@ -13,9 +14,12 @@ class ListaController extends GetxController {
   ListaController(this._getAllTodoDatasource, this._storageService);
 
   RxList<TodoEntity> listaTodo = <TodoEntity>[].obs;
+  RxBool isLoading = false.obs;
 
   Future<Result<List<TodoEntity>>> getAllTodo() async {
     final response = await _getAllTodoDatasource();
+
+    isLoading.value = true;
 
     if (response is Success<List<TodoEntity>>) {
       listaTodo.value = response.data;
@@ -26,15 +30,39 @@ class ListaController extends GetxController {
         toMap: (todo) => todo.toMap(),
       );
 
-      print(listaTodo);
-
-      // final todos = await _storageService.readList<TodoEntity>(
-      //   "listaTodo",
-      //   fromMap: (map) => TodoEntityDto.fromMap(map),
-      // );
+      isLoading.value = false;
     } else if (response is Failure<ErrorException>) {
       listaTodo.value = [];
+
+      isLoading.value = false;
     }
+
     return response;
+  }
+
+  Future<List<TodoEntity>> getAllTodoOffline() async {
+    final todos = await _storageService.readList<TodoEntity>(
+      "listaTodo",
+      fromMap: (map) => TodoEntityDto.fromMap(map),
+    );
+
+    listaTodo.value = todos;
+
+    return todos;
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+
+    InternetConnectionService().listenInternetStatus().listen((
+      hasInternet,
+    ) async {
+      if (hasInternet) {
+        await getAllTodo();
+      } else {
+        await getAllTodoOffline();
+      }
+    });
   }
 }

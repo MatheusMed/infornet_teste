@@ -9,6 +9,7 @@ class GetAllTodoDatasourceImp implements IGetAllTodoDatasource {
   final IHttpServices _httpServices;
 
   GetAllTodoDatasourceImp(this._httpServices);
+
   @override
   Future<Result<List<TodoEntity>>> call() async {
     try {
@@ -21,8 +22,8 @@ class GetAllTodoDatasourceImp implements IGetAllTodoDatasource {
       }).toList();
 
       return Success(listaConvert);
-    } on ErrorException catch (e) {
-      return Failure(ErrorException("Erro no datasource ${e.message}"));
+    } catch (e) {
+      return Failure(ErrorException("Erro no datasource: $e"));
     }
   }
 }
